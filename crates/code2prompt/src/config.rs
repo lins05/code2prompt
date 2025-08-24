@@ -168,10 +168,12 @@ pub fn build_session(
         .diff_branches(diff_branches)
         .log_branches(log_branches)
         .no_ignore(args.no_ignore)
+        .no_promptignore(args.no_promptignore)
         .hidden(args.hidden)
         .no_codeblock(args.no_codeblock)
         .follow_symlinks(args.follow_symlinks)
-        .token_map_enabled(args.token_map || cfg_token_map_enabled || tui_mode);
+        .token_map_enabled(args.token_map || cfg_token_map_enabled || tui_mode || args.top_files)
+        .extra_ignore_files(args.extra_ignore_files);
 
     // User variables from config (if available)
     if let Some(c) = cfg {

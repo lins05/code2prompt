@@ -46,6 +46,14 @@ pub struct Code2PromptConfig {
     /// If true, .gitignore rules will be ignored.
     pub no_ignore: bool,
 
+    /// List of extra ignore files to use (e.g., .dockerignore, .npmignore).
+    #[builder(default)]
+    pub extra_ignore_files: Vec<String>,
+
+    /// If true, .promptignore rules will be ignored.
+    #[builder(default)]
+    pub no_promptignore: bool,
+
     /// Defines the sorting method for files.
     pub sort_method: Option<FileSortMethod>,
 

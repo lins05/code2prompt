@@ -126,6 +126,14 @@ pub struct Cli {
     )]
     pub sort: Option<FileSortMethod>,
 
+    /// Extra ignore files to use (e.g., .dockerignore, .npmignore)
+    #[clap(short = 'E', long = "extra-ignore-files", value_delimiter = ',')]
+    pub extra_ignore_files: Vec<String>,
+
+    /// Skip .promptignore rules (both local and global)
+    #[clap(long)]
+    pub no_promptignore: bool,
+
     /// Suppress progress and success messages
     #[clap(short = 'q', long)]
     pub quiet: bool,
