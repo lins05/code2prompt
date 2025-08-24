@@ -7,6 +7,7 @@ mod config;
 mod config_loader;
 mod model;
 mod token_map;
+mod top_files;
 mod tui;
 mod utils;
 mod view;
@@ -239,6 +240,31 @@ async fn run_cli_mode_with_args(args: Cli) -> Result<()> {
         std::io::stdout()
             .flush()
             .context("Failed to flush stdout")?;
+    }
+
+    // ~~~ Top Files Display ~~~
+    if args.top_files {
+        use crate::top_files::{get_top_files_by_tokens, display_top_files};
+
+        if let Some(files) = session.data.files.as_ref().and_then(|f| f.as_array()) {
+            let total_from_files: usize = files
+                .iter()
+                .filter_map(|f| f.get("token_count"))
+                .filter_map(|tc| tc.as_u64())
+                .map(|tc| tc as usize)
+                .sum();
+
+            let top_files = get_top_files_by_tokens(files, total_from_files, args.top_files_count);
+            display_top_files(&top_files, args.top_files_count);
+        } else if !args.quiet {
+            println!(
+                "{}{}{} {}",
+                "[".bold().white(),
+                "!".bold().yellow(),
+                "]".bold().white(),
+                "No per-file token data available to compute top files.".yellow()
+            );
+        }
     }
 
     // ~~~ Copy to Clipboard ~~~

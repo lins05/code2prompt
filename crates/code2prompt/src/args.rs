@@ -150,6 +150,14 @@ pub struct Cli {
     #[clap(long, value_name = "PERCENT")]
     pub token_map_min_percent: Option<f64>,
 
+    /// Display top files by token count
+    #[clap(long)]
+    pub top_files: bool,
+
+    /// Number of top files to display (default: 10)
+    #[clap(long, value_name = "NUMBER", default_value = "10")]
+    pub top_files_count: usize,
+
     #[arg(long, hide = true)]
     pub clipboard_daemon: bool,
 }
