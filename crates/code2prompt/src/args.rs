@@ -5,7 +5,7 @@
 //! comprehensive configuration options for file selection, output formatting,
 //! tokenization, and git integration.
 use anyhow::{Result, anyhow};
-use clap::{Parser, builder::ValueParser};
+use clap::{ArgAction, Parser, builder::ValueParser};
 use code2prompt_core::{
     sort::FileSortMethod, template::OutputFormat, tokenizer::TokenFormat, tokenizer::TokenizerType,
 };
@@ -40,6 +40,13 @@ pub struct Cli {
     /// Patterns to exclude
     #[clap(short = 'e', long = "exclude")]
     pub exclude: Vec<String>,
+
+    /// Extra include patterns (override globs) that ALWAYS include matches,
+    /// even if ignored by .gitignore/.ignore/.promptignore. Accepts multiple.
+    /// Examples: -I "src/**" -I "*.md" -I "assets/{images,icons}/**"
+    #[clap(short = 'I', long = "extra-include", value_name = "pattern",
+           action = ArgAction::Append)]
+    pub extra_include: Vec<String>,
 
     /// Output format
     #[clap(

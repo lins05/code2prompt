@@ -25,6 +25,11 @@ pub struct Code2PromptConfig {
     /// List of glob-like patterns to exclude.
     pub exclude_patterns: Vec<String>,
 
+    /// List of glob-like patterns that ALWAYS include matches,
+    /// even if ignored by .gitignore/.ignore/.promptignore.
+    #[builder(default)]
+    pub extra_include_patterns: Vec<String>,
+
     /// If true, code lines will be numbered in the output.
     pub line_numbers: bool,
 

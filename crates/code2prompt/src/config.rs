@@ -42,6 +42,8 @@ pub fn build_session(
         configuration.path(args.path.clone());
     }
 
+    let extra_include_patterns = expand_comma_separated_patterns(&args.extra_include);
+
     // Include/Exclude patterns:
     // If CLI provides any patterns, they override config patterns completely (to avoid conflicts)
     let use_cli_patterns = !args.include.is_empty() || !args.exclude.is_empty();
@@ -60,7 +62,8 @@ pub fn build_session(
     };
     configuration
         .include_patterns(include_patterns)
-        .exclude_patterns(exclude_patterns);
+        .exclude_patterns(exclude_patterns)
+        .extra_include_patterns(extra_include_patterns);
 
     // Display options: CLI overrides config (logical-or semantics for booleans)
     let cfg_line_numbers = cfg.map(|c| c.line_numbers).unwrap_or(false);
@@ -173,7 +176,7 @@ pub fn build_session(
         .no_codeblock(args.no_codeblock)
         .follow_symlinks(args.follow_symlinks)
         .token_map_enabled(args.token_map || cfg_token_map_enabled || tui_mode || args.top_files)
-        .extra_ignore_files(args.extra_ignore_files);
+        .extra_ignore_files(args.extra_ignore_files.clone());
 
     // User variables from config (if available)
     if let Some(c) = cfg {
